@@ -1,0 +1,25 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+
+# Cargo lock (keep for binary crates; the README notes this is a library.
+# For a library, Cargo.lock is typically gitignored, but since this crate
+# ships examples and benchmarks, we keep it for reproducible builds.)
+Cargo.lock
+
+# Editor / OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Criterion benchmark reports
+target/criterion/
+
+# Environment
+.env
+.env.local

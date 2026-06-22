@@ -1,0 +1,54 @@
+[package]
+name = "supercypher"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "SuperCypher: Post-quantum hybrid cryptographic system — 512-bit block cipher with key-dependent S-boxes, ML-KEM, and Argon2id KDF. Beyond AES-256."
+authors = ["Viraj Shoor <@virajshoor>"]
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/virajshoor/supercypher"
+keywords = ["cryptography", "post-quantum", "block-cipher", "kem", "aead", "encryption"]
+categories = ["cryptography", "no-std"]
+
+[dependencies]
+blake3 = { version = "1.5", default-features = false }
+argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
+subtle = { version = "2.6", default-features = false }
+zeroize = { version = "1.8", default-features = false, features = ["zeroize_derive", "alloc"] }
+rand_core = { version = "0.6.4", default-features = false }
+
+[dev-dependencies]
+rand = "0.8"
+rand_chacha = "0.3"
+hex-literal = "0.4"
+proptest = "1"
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[features]
+default = ["std"]
+std = ["rand_core/std"]
+hazmat = []
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[profile.bench]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+
+[[bench]]
+name = "block_cipher"
+harness = false
+
+[[bench]]
+name = "modes"
+harness = false
+
+[[bench]]
+name = "kem"
+harness = false
